@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЕГЭ 2026 — Мой план</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;900&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090f;--s1:#111118;--s2:#18181f;--s3:#1f1f28;--border:#2c2c3a;--border2:#3a3a4d;--math:#f0c040;--hist:#e05a5a;--soc:#5ab4e0;--rus:#7ee08a;--prac:#c07aff;--text:#e8e8f2;--muted:#6868a0;--muted2:#9090b8;--r:10px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:0 0 80px;}
+.nav{position:sticky;top:0;z-index:100;background:rgba(9,9,15,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nb{flex-shrink:0;padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:var(--s1);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;transition:all .2s;white-space:nowrap;}
+.nb:hover{border-color:var(--border2);color:var(--text);}
+.nb.act{color:var(--bg);}
+.nb.ns.act,.nb.nd.act{background:var(--text);border-color:var(--text);}
+.nb.nm.act{background:var(--math);border-color:var(--math);}
+.nb.nh.act{background:var(--hist);border-color:var(--hist);}
+.nb.nso.act{background:var(--soc);border-color:var(--soc);}
+.nb.nr.act{background:var(--rus);border-color:var(--rus);}
+.nb.np.act{background:var(--prac);border-color:var(--prac);}
+.panel{display:none;padding:16px;}
+.panel.active{display:block;}
+.hero{text-align:center;padding:24px 0 8px;}
+.hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(20px,5vw,32px);font-weight:900;line-height:1.2;}
+.hero h1 em{color:var(--math);font-style:normal;}
+.hero p{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-top:8px;}
+.cd-wrap{display:flex;justify-content:center;gap:10px;margin:20px 0;}
+.cd-item{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;text-align:center;min-width:62px;}
+.cd-num{font-family:'Unbounded',sans-serif;font-size:24px;font-weight:900;display:block;line-height:1;}
+.cd-num.cm{color:var(--math);}
+.cd-num.ch{color:var(--hist);}
+.cd-num.cs{color:var(--soc);}
+.cd-num.cr{color:var(--rus);}
+.cd-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;margin-top:3px;display:block;}
+.exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
+.ec{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:12px;border-left:3px solid transparent;}
+.ec.em{border-left-color:var(--math);}
+.ec.eh{border-left-color:var(--hist);}
+.ec.es{border-left-color:var(--soc);}
+.ec.er{border-left-color:var(--rus);}
+.ec .esj{font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.ec.em .esj{color:var(--math);}
+.ec.eh .esj{color:var(--hist);}
+.ec.es .esj{color:var(--soc);}
+.ec.er .esj{color:var(--rus);}
+.ec .edt{font-family:'IBM Plex Mono',monospace;font-size:13px;}
+.ec .edys{font-size:10px;color:var(--muted);margin-top:2px;}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
+.pc{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:13px;border-left:3px solid transparent;}
+.pc.pm{border-left-color:var(--math);}
+.pc.ph{border-left-color:var(--hist);}
+.pc.ps{border-left-color:var(--soc);}
+.pc.pr{border-left-color:var(--rus);}
+.pc h4{font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.pc.pm h4{color:var(--math);}
+.pc.ph h4{color:var(--hist);}
+.pc.ps h4{color:var(--soc);}
+.pc.pr h4{color:var(--rus);}
+.pbar{background:var(--border);border-radius:4px;height:5px;margin:5px 0;overflow:hidden;}
+.pfill{height:100%;border-radius:4px;transition:width .4s;}
+.pm .pfill{background:var(--math);}
+.ph .pfill{background:var(--hist);}
+.ps .pfill{background:var(--soc);}
+.pr .pfill{background:var(--rus);}
+.pc .pst{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);}
+.st{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:22px 0 10px;padding-left:2px;}
+.les{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:5px;cursor:pointer;transition:all .15s;user-select:none;}
+.les:active{transform:scale(.99);}
+.les.done{background:rgba(60,100,60,.12);border-color:rgba(80,140,80,.25);opacity:.6;}
+.chk{width:19px;height:19px;border-radius:5px;border:2px solid var(--border2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .2s;}
+.les.done .chk{background:#3a7a3a;border-color:#3a7a3a;color:#fff;}
+.lpm .les .chk{border-color:var(--math);}
+.lph .les .chk{border-color:var(--hist);}
+.lps .les .chk{border-color:var(--soc);}
+.lpr .les .chk{border-color:var(--rus);}
+.lb{flex:1;}
+.ln{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);margin-bottom:1px;}
+.lname{font-size:12px;font-weight:500;line-height:1.4;}
+.les.done .lname{text-decoration:line-through;color:var(--muted);}
+.lnote{font-size:10px;color:var(--muted2);margin-top:3px;font-style:italic;line-height:1.4;}
+.tip{background:var(--s2);border:1px solid var(--border);border-left:3px solid var(--math);border-radius:var(--r);padding:13px;margin-bottom:12px;}
+.tip h4{font-family:'Unbounded',sans-serif;font-size:10px;color:var(--math);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.tip.ht{border-left-color:var(--hist);}
+.tip.ht h4{color:var(--hist);}
+.tip.st{border-left-color:var(--soc);}
+.tip.st h4{color:var(--soc);}
+.tip.rt{border-left-color:var(--rus);}
+.tip.rt h4{color:var(--rus);}
+.tip ul{list-style:none;padding:0;}
+.tip ul li{font-size:11px;color:var(--muted2);padding:2px 0 2px 13px;position:relative;line-height:1.5;}
+.tip ul li::before{content:'→';position:absolute;left:0;color:var(--math);}
+.tip.ht ul li::before{color:var(--hist);}
+.tip.st ul li::before{color:var(--soc);}
+.tip.rt ul li::before{color:var(--rus);}
+.db{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;}
+.dh{padding:12px 15px 8px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
+.dh h3{font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:capitalize;}
+.dbadge{font-size:9px;padding:2px 8px;border-radius:10px;font-family:'IBM Plex Mono',monospace;background:var(--s3);}
+.dbadge.sc{color:var(--soc);}
+.dbadge.fr{color:var(--rus);}
+.dbadge.ex{color:#fff;background:#7a2a2a;}
+.dbadge.hl{color:var(--math);}
+.sl{display:flex;gap:10px;padding:8px 15px;border-bottom:1px solid rgba(44,44,58,.4);align-items:flex-start;}
+.sl:last-child{border-bottom:none;}
+.slt{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);width:82px;flex-shrink:0;padding-top:2px;}
+.slc{}
+.sls{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px;}
+.sls.math{color:var(--math);}
+.sls.hist{color:var(--hist);}
+.sls.soc{color:var(--soc);}
+.sls.rus{color:var(--rus);}
+.sls.brk{color:var(--muted);}
+.sld{font-size:11px;color:var(--muted2);line-height:1.4;}
+.wlbl{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;color:var(--muted);text-align:center;padding:14px 0 6px;letter-spacing:.5px;}
+.ps-sec{margin-bottom:22px;}
+.ps-sec h3{font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;padding:8px 12px;border-radius:8px;}
+.ps-sec.pmath h3{color:var(--math);background:rgba(240,192,64,.08);}
+.ps-sec.phist h3{color:var(--hist);background:rgba(224,90,90,.08);}
+.ps-sec.psoc  h3{color:var(--soc);background:rgba(90,180,224,.08);}
+.ps-sec.prus  h3{color:var(--rus);background:rgba(126,224,138,.08);}
+.plink{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;text-decoration:none;transition:all .2s;}
+.plink:hover{border-color:var(--border2);background:var(--s3);}
+.picon{font-size:20px;flex-shrink:0;}
+.pname{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.pdesc{font-size:11px;color:var(--muted2);}
+.ptag{font-size:9px;padding:2px 8px;border-radius:10px;font-family:'IBM Plex Mono',monospace;margin-top:4px;display:inline-block;}
+.pmath .ptag{background:rgba(240,192,64,.15);color:var(--math);}
+.phist .ptag{background:rgba(224,90,90,.15);color:var(--hist);}
+.psoc  .ptag{background:rgba(90,180,224,.15);color:var(--soc);}
+.prus  .ptag{background:rgba(126,224,138,.15);color:var(--rus);}
+.rbtn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:10px;border-radius:8px;font-size:11px;cursor:pointer;font-family:'Manrope',sans-serif;width:100%;text-align:center;margin-top:18px;}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <button class="nb ns act" onclick="show('sched')">📅 Главная</button>
+  <button class="nb nd" onclick="show('daily')">📆 По дням</button>
+  <button class="nb nm" onclick="show('math')">📐 Математика</button>
+  <button class="nb nh" onclick="show('hist')">📜 История</button>
+  <button class="nb nso" onclick="show('soc')">🏛 Общество</button>
+  <button class="nb nr" onclick="show('rus')">✍️ Русский</button>
+  <button class="nb np" onclick="show('prac')">🔗 Практика</button>
+</nav>
+
+<!-- ГЛАВНАЯ -->
+<div class="panel active" id="panel-sched">
+  <div class="hero"><h1>ЕГЭ <em>2026</em></h1><p>Личный план подготовки · 4 предмета</p></div>
+  <div class="cd-wrap">
+    <div class="cd-item"><span class="cd-num cm" id="cdd">--</span><span class="cd-lbl">дней</span></div>
+    <div class="cd-item"><span class="cd-num ch" id="cdh">--</span><span class="cd-lbl">часов</span></div>
+    <div class="cd-item"><span class="cd-num cs" id="cdm">--</span><span class="cd-lbl">минут</span></div>
+    <div class="cd-item"><span class="cd-num cr" id="cds">--</span><span class="cd-lbl">секунд</span></div>
+  </div>
+  <p style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:-8px;margin-bottom:20px;">до первого ЕГЭ — История (01.06.2026)</p>
+  <div class="st">Даты экзаменов</div>
+  <div class="exam-grid">
+    <div class="ec eh"><div class="esj">📜 История</div><div class="edt">01 июня 2026</div><div class="edys" id="dh">--</div></div>
+    <div class="ec er"><div class="esj">✍️ Русский</div><div class="edt">04 июня 2026</div><div class="edys" id="dr">--</div></div>
+    <div class="ec em"><div class="esj">📐 Математика</div><div class="edt">08 июня 2026</div><div class="edys" id="dm">--</div></div>
+    <div class="ec es"><div class="esj">🏛 Обществознание</div><div class="edt">11 июня 2026</div><div class="edys" id="ds">--</div></div>
+  </div>
+  <div class="st">Прогресс</div>
+  <div class="pg">
+    <div class="pc pm"><h4>📐 Математика</h4><div class="pbar"><div class="pfill" id="pfm" style="width:0%"></div></div><div class="pst" id="psm">0 / 0</div></div>
+    <div class="pc ph"><h4>📜 История</h4><div class="pbar"><div class="pfill" id="pfh" style="width:0%"></div></div><div class="pst" id="psh">0 / 0</div></div>
+    <div class="pc ps"><h4>🏛 Общество</h4><div class="pbar"><div class="pfill" id="pfs" style="width:0%"></div></div><div class="pst" id="pss">0 / 0</div></div>
+    <div class="pc pr"><h4>✍️ Русский</h4><div class="pbar"><div class="pfill" id="pfr" style="width:0%"></div></div><div class="pst" id="psr">0 / 0</div></div>
+  </div>
+  <div class="tip"><h4>⚡ Главные правила</h4><ul>
+    <li>Математика — каждый день без пропусков, даже 30 минут</li>
+    <li>История и Общество — по 1 лекции через день, строго по порядку</li>
+    <li>Русский: задания 1–12 и 13–26 отдельно; сочинение — каждую среду</li>
+    <li>Каникулы 6–11 апреля — ударный режим, удвоить темп</li>
+    <li>За 2 недели до каждого ЕГЭ — только повторение пройденного</li>
+  </ul></div>
+  <button class="rbtn" onclick="resetAll()">🗑 Сбросить весь прогресс</button>
+</div>
+
+<!-- ПО ДНЯМ -->
+<div class="panel" id="panel-daily"><div id="daily-container"></div></div>
+
+<!-- МАТЕМАТИКА -->
+<div class="panel lpm" id="panel-math">
+  <div class="tip"><h4>Стратегия по математике (цель: 80+)</h4><ul>
+    <li>Недели 1–4: уроки 1–43 (база) — обязательно всё</li>
+    <li>Недели 5–7: неравенства №15 и стереометрия №14</li>
+    <li>Недели 7–10: параметры №18 и экон. задача №16 — для 80+</li>
+    <li>Теория чисел №19 — только если останется время (90+)</li>
+    <li>Практика: sdamgia.ru + math100.ru каждый день</li>
+  </ul></div>
+  <div class="st">БАЗА — уроки 1–43 (первая часть, приоритет №1)</div><div id="lmb"></div>
+  <div class="st">СРЕДНИЙ — уроки 44–57 (неравенства, стереометрия)</div><div id="lmm"></div>
+  <div class="st">ПРОДВИНУТЫЙ — уроки 57–95 (параметры, экон. задача)</div><div id="lma"></div>
+  <div class="st">ТЕОРИЯ ЧИСЕЛ №19 — уроки 96–108 + бонусы (90+ баллов)</div><div id="lmh"></div>
+</div>
+
+<!-- ИСТОРИЯ -->
+<div class="panel lph" id="panel-hist">
+  <div class="tip ht"><h4>Стратегия по истории</h4><ul>
+    <li>Уроки 1–40 из курса — по 1 лекции через день, 6 недель</li>
+    <li>20 век (15 тем) — YouTube: Антон Жуков «ЕГЭ по истории», по субботам</li>
+    <li>Даты учить на прогулке — записать в заметки и повторять</li>
+    <li>Источник теории: historyege.ru — бесплатно</li>
+  </ul></div>
+  <div class="st">Древняя Русь и Средневековье (уроки 1–12)</div><div id="lh1"></div>
+  <div class="st">Московское царство и Смута (уроки 13–21)</div><div id="lh2"></div>
+  <div class="st">Российская империя XVIII–XIX вв. (уроки 22–40)</div><div id="lh3"></div>
+  <div class="st">20 век — YouTube: Антон Жуков</div><div id="lh4"></div>
+</div>
+
+<!-- ОБЩЕСТВО -->
+<div class="panel lps" id="panel-soc">
+  <div class="tip st"><h4>Стратегия по обществознанию</h4><ul>
+    <li>34 лекции + 26 доп. тем (право, политика) = 50 блоков итого</li>
+    <li>Право (13 тем): КонсультантПлюс онлайн — consultant.ru (бесплатно)</li>
+    <li>Политика (12 тем): учебник Боголюбова 10–11 кл. + sdamgia.ru</li>
+    <li>Термины выписывать и учить на переменах</li>
+  </ul></div>
+  <div class="st">Человек и общество (лекции 1–10)</div><div id="ls1"></div>
+  <div class="st">Семья и право (лекции 11–13)</div><div id="ls2"></div>
+  <div class="st">Экономика (лекции 13–25)</div><div id="ls3"></div>
+  <div class="st">Духовная жизнь и глобализация (лекции 26–34)</div><div id="ls4"></div>
+  <div class="st">🆕 Право — по кодификатору ФИПИ 2026</div><div id="lslaw"></div>
+  <div class="st">🆕 Политическая сфера — по кодификатору ФИПИ 2026</div><div id="lspol"></div>
+</div>
+
+<!-- РУССКИЙ -->
+<div class="panel lpr" id="panel-rus">
+  <div class="tip rt"><h4>Стратегия по русскому</h4><ul>
+    <li>Никогда не решай полный вариант сразу — только по блокам</li>
+    <li>Задания 1–12: первые 3–4 недели; Задания 13–26: следующие 3–4 недели</li>
+    <li>Сочинение — каждую среду, пиши даже плохо</li>
+    <li>Школьное ДЗ по русскому = уже практика, отмечай здесь</li>
+    <li>Ресурсы: gramota.ru, 4ege.ru — бесплатно</li>
+  </ul></div>
+  <div class="st">Часть 1: задания 1–12</div><div id="lr1"></div>
+  <div class="st">Часть 1: задания 13–26</div><div id="lr2"></div>
+  <div class="st">Часть 2: сочинение (еженедельно)</div><div id="lr3"></div>
+</div>
+
+<!-- ПРАКТИКА -->
+<div class="panel" id="panel-prac">
+  <div class="st">Ресурсы для практики</div>
+  <div class="ps-sec pmath"><h3>📐 Математика</h3>
+    <a class="plink" href="https://math100.ru" target="_blank"><div class="picon">🧮</div><div><div class="pname">math100.ru</div><div class="pdesc">Задания по всем номерам ЕГЭ, тренажёры, разбор по типам</div><span class="ptag">рекомендую · бесплатно</span></div></a>
+    <a class="plink" href="https://sdamgia.ru/math" target="_blank"><div class="picon">📝</div><div><div class="pname">sdamgia.ru — Математика</div><div class="pdesc">Тематические задания по каждому номеру КИМ (1–19 отдельно)</div><span class="ptag">бесплатно</span></div></a>
+    <a class="plink" href="https://foxford.ru/wiki/matematika" target="_blank"><div class="picon">🦊</div><div><div class="pname">Foxford — Теория математики</div><div class="pdesc">Бесплатные статьи: тригонометрия, логарифмы, производная, стереометрия</div><span class="ptag">теория · бесплатно</span></div></a>
+    <a class="plink" href="https://www.fipi.ru/ege-i-gve-11/demoversii-specifikacii-kodifikatory" target="_blank"><div class="picon">📄</div><div><div class="pname">ФИПИ — демоверсия математики 2026</div><div class="pdesc">Официальная структура экзамена — знать обязательно</div><span class="ptag">официально · ФИПИ</span></div></a>
+  </div>
+  <div class="ps-sec phist"><h3>📜 История</h3>
+    <a class="plink" href="https://sdamgia.ru/history" target="_blank"><div class="picon">📝</div><div><div class="pname">sdamgia.ru — История</div><div class="pdesc">Тематические задания по периодам, карты, схемы, документы</div><span class="ptag">бесплатно</span></div></a>
+    <a class="plink" href="https://www.youtube.com/@antonzhukov_history" target="_blank"><div class="picon">▶️</div><div><div class="pname">YouTube: Антон Жуков — ЕГЭ по истории</div><div class="pdesc">Лекции по 20 веку, разбор заданий. Основной источник по 20 веку</div><span class="ptag">20 век · главный источник</span></div></a>
+    <a class="plink" href="https://historyege.ru" target="_blank"><div class="picon">📚</div><div><div class="pname">historyege.ru</div><div class="pdesc">Структурированная теория по всему курсу специально для ЕГЭ</div><span class="ptag">теория · бесплатно</span></div></a>
+    <a class="plink" href="https://www.fipi.ru/ege-i-gve-11/demoversii-specifikacii-kodifikatory" target="_blank"><div class="picon">📄</div><div><div class="pname">ФИПИ — демоверсия истории 2026</div><div class="pdesc">Официальная демоверсия и кодификатор</div><span class="ptag">официально</span></div></a>
+  </div>
+  <div class="ps-sec psoc"><h3>🏛 Обществознание</h3>
+    <a class="plink" href="https://sdamgia.ru/social" target="_blank"><div class="picon">📝</div><div><div class="pname">sdamgia.ru — Обществознание</div><div class="pdesc">Задания по всем темам: право, экономика, политика — по отдельности</div><span class="ptag">основная практика · бесплатно</span></div></a>
+    <a class="plink" href="https://www.consultant.ru/document/cons_doc_LAW_5142/" target="_blank"><div class="picon">⚖️</div><div><div class="pname">КонсультантПлюс — Конституция РФ</div><div class="pdesc">Полный текст онлайн. Обязательно: права граждан, федерализм, органы власти</div><span class="ptag">право · первоисточник</span></div></a>
+    <a class="plink" href="https://www.consultant.ru" target="_blank"><div class="picon">📋</div><div><div class="pname">КонсультантПлюс — кодексы РФ</div><div class="pdesc">ГК, УК, ТК, СК, КоАП — для тем гражданского, уголовного, трудового, семейного права</div><span class="ptag">право · бесплатно</span></div></a>
+    <a class="plink" href="https://foxford.ru/wiki/obschestvoznanie" target="_blank"><div class="picon">🦊</div><div><div class="pname">Foxford — Теория обществознания</div><div class="pdesc">Статьи по экономике, праву, политологии, социологии</div><span class="ptag">теория · бесплатно</span></div></a>
+    <a class="plink" href="https://www.fipi.ru/ege-i-gve-11/demoversii-specifikacii-kodifikatory" target="_blank"><div class="picon">📄</div><div><div class="pname">ФИПИ — демоверсия общества 2026</div><div class="pdesc">Структура изменилась в 2026 — прочти обязательно!</div><span class="ptag">⚠️ важно · ФИПИ</span></div></a>
+  </div>
+  <div class="ps-sec prus"><h3>✍️ Русский язык</h3>
+    <a class="plink" href="https://sdamgia.ru/russian" target="_blank"><div class="picon">📝</div><div><div class="pname">sdamgia.ru — Русский язык</div><div class="pdesc">Задания 1–26 по отдельности, генератор вариантов, сочинения по критериям</div><span class="ptag">основная практика · бесплатно</span></div></a>
+    <a class="plink" href="https://gramota.ru" target="_blank"><div class="picon">📖</div><div><div class="pname">gramota.ru</div><div class="pdesc">Справочник по орфографии и пунктуации, правила по темам</div><span class="ptag">теория · бесплатно</span></div></a>
+    <a class="plink" href="https://4ege.ru/russkiy/" target="_blank"><div class="picon">📚</div><div><div class="pname">4ege.ru — Русский язык</div><div class="pdesc">Теория по каждому заданию ЕГЭ, шпаргалки, клише для сочинения</div><span class="ptag">теория + сочинение</span></div></a>
+    <a class="plink" href="https://orfogrammka.ru" target="_blank"><div class="picon">🔍</div><div><div class="pname">orfogrammka.ru</div><div class="pdesc">Проверка орфографии с объяснением правил</div><span class="ptag">орфография · бесплатно</span></div></a>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// DATA
+// =========================================================
+const D={
+math_base:[
+  'Тригонометрия №7 — базовые формулы',
+  'Простейшая планиметрия — углы, треугольники №1,2',
+  'Тригонометрия №7 — уравнения',
+  'Тригонометрия №7 — преобразования',
+  'Простейшая планиметрия №1 — площади',
+  'Простейшие уравнения №6',
+  'Степени и корни №7',
+  'Логарифмы: действия №7',
+  'Теория вероятностей №4 — классическая',
+  'Теория вероятностей №5 — статистическая',
+  'Теория вероятностей №5 — сложные случаи',
+  'Графики №11 — чтение и анализ',
+  'Графики №11 — функции и преобразования',
+  'Графики №11 — практика',
+  'Производная №8 — правила нахождения',
+  'Производная и функция №8, №12 — связь',
+  'Экстремумы №12 — нахождение max/min',
+  'Текстовые задачи №9 — движение, смеси',
+  'Уравнения №13 — показательные',
+  'Уравнения №13 — логарифмические',
+  'Уравнения №13 — тригонометрические',
+  'Уравнения №13 — смешанные',
+  'Уравнения №13 — иррациональные',
+  'Уравнения Хард №13 — сложные системы',
+  'Текстовые задачи №10 — работа',
+  'Текстовые задачи №10 — финансовые задачи',
+  'Простейшая стереометрия №3 — объёмы',
+  'Простейшая стереометрия №3 — сечения',
+  'Векторы №2 — координатный метод',
+  'Сложная планиметрия №17 — треугольники',
+  'Сложная планиметрия №17 — четырёхугольники',
+  'Сложная планиметрия №17 — окружность',
+  'Сложная планиметрия №17 — вписанные/описанные',
+  'Сложная планиметрия №17 — комплексные задачи 1',
+  'Сложная планиметрия №17 — комплексные задачи 2',
+  'Сложная планиметрия №17 — практика 3',
+  'Сложная планиметрия №17 — практика 4',
+  'Сложная планиметрия №17 — практика 5',
+  'Сложная планиметрия №17 — практика 6',
+  'Сложная планиметрия №17 — практика 7',
+  'Сложная планиметрия №17 — практика 8',
+  'Сложная планиметрия №17 — зачёт',
+],
+math_mid:[
+  'Простейшие неравенства №15',
+  'Показательные неравенства №15',
+  'Показательные неравенства №15 — сложные',
+  'Логарифмические неравенства №15',
+  'Логарифмические неравенства №15 — сложные',
+  'Логарифмы с переменным основанием №15',
+  'Модули №15',
+  'Смешанные неравенства №15',
+  'Зачёт по №15',
+  'Сложная стереометрия №14 — координатный метод',
+  'Сложная стереометрия №14 — классический метод',
+  'Сложная стереометрия №14 — углы',
+  'Сложная стереометрия №14 — расстояния',
+  'База по параметрам №18',
+],
+math_adv:[
+  'Параметр №18 — простая аналитика (урок 58)',
+  'Параметр №18 — простая аналитика (урок 60)',
+  'Параметр №18 — метод ХОУ',
+  'Параметр №18 — функциональный метод',
+  'Параметр №18 — практика 1',
+  'Параметр №18 — практика 2',
+  'Параметр №18 — практика 3',
+  'Параметр №18 — практика 4',
+  'Параметр №18 — практика 5',
+  'Сложная стереометрия №14 — продвинутые',
+  'Экономическая задача №16 — простые',
+  'Экономическая задача №16 — аннуитеты',
+  'Экономическая задача №16 — дифф. платежи',
+  'Экономическая задача №16 — табличка Ильича',
+  'Экономическая задача №16 — сложные аннуитеты',
+  'Экономическая задача №16 — зачёт',
+  'Идеальное оформление: уравнения №13',
+  'Идеальное оформление: неравенства №15',
+  'Идеальное оформление: стереометрия №14',
+  'Идеальное оформление: планиметрия №17',
+  'Идеальное оформление: параметр №18',
+  'Идеальное оформление: экон. задача №16',
+],
+math_hard:[
+  'Теория чисел №19 — делимость',
+  'Теория чисел №19 — НОД и НОК',
+  'Теория чисел №19 — остатки',
+  'Теория чисел №19 — диофантовы уравнения',
+  'Теория чисел №19 — практика 1',
+  'Теория чисел №19 — практика 2',
+  'Теория чисел №19 — практика 3',
+  'Теория чисел №19 — практика 4',
+  'Теория чисел №19 — с Ильичом',
+  'Теория чисел №19 — оформление',
+  'Бонус: координаты в стереометрии №14',
+  'Бонус: параметр (детский уровень)',
+  'Бонус: уравнения — повторение 1',
+  'Бонус: уравнения — повторение 2',
+  'Бонус: теория чисел — серия (1–11)',
+  'Бонус: планиметрия — серия (1–34)',
+],
+hist_1:[
+  'Восточные славяне в древности',
+  'Первые князья Киевской Руси — Рюрик до Святослава',
+  'Владимир Святой и Ярослав Мудрый',
+  'Владимир Мономах. Начало раздробленности',
+  'Культура Древней Руси. Характеристика княжеств',
+  'Владимиро-суздальское княжество. Битва на Калке',
+  'Нашествие татаро-монголов на Русь',
+  'Итоги нашествия. Александр Невский',
+  'Политика первых московских князей',
+  'Укрепление Москвы. Дмитрий Донской',
+  'Василий II. Иван III',
+  'Иван III, Василий III и Елена Глинская',
+],
+hist_2:[
+  'Внутренняя политика Ивана Грозного',
+  'Внешняя политика Ивана Грозного',
+  'Культура России XIII–XVI вв.',
+  'Фёдор Иоаннович. Смута. Часть 1',
+  'Смута. Часть 2',
+  'Завершение Смуты. Михаил Романов',
+  'XVII в. Внутренняя политика Алексея Михайловича',
+  'Внешняя политика Алексея Михайловича. Разин. Фёдор Алексеевич',
+  'Правление Софьи. Культура XVII века',
+],
+hist_3:[
+  'Первые мероприятия и реформы Петра I',
+  'Реформы Петра I. Социальные конфликты',
+  'Внешняя политика Петра Великого',
+  'Дворцовые перевороты. Часть 1',
+  'Дворцовые перевороты. Часть 2',
+  'Внутренняя политика Екатерины II',
+  'Внешняя политика Екатерины II',
+  'Пугачёвское восстание. Павел I',
+  'Культура XVIII века',
+  'Внутренняя политика Александра I',
+  'Внешняя политика Александра I',
+  'Заграничные походы. Восстание декабристов',
+  'Декабристы. Внутренняя политика Николая I',
+  'Внешняя политика Николая I. Крымская война',
+  'Внутренняя политика Александра II',
+  'Внешняя политика Александра II',
+  'Внутренняя и внешняя политика Александра III',
+  'Внешняя политика Александра III. Начало правления Николая II',
+  'Общественные движения XIX века',
+],
+hist_20:[
+  'Николай II. Революция 1905–1907 гг.',
+  'Столыпин. Государственная дума',
+  'Первая мировая война',
+  'Февральская революция 1917 г.',
+  'Октябрьская революция. Гражданская война',
+  'НЭП. Образование СССР',
+  'Индустриализация и коллективизация',
+  'Сталинские репрессии. Культура 1930-х',
+  'Великая Отечественная война: 1941–1942',
+  'ВОВ: перелом и победа',
+  'Послевоенный СССР. Хрущёвская оттепель',
+  'Брежневский застой. Разрядка',
+  'Горбачёв. Перестройка. Распад СССР',
+  'Россия 1990-х. Ельцин',
+  'Россия 2000-х — современность',
+],
+soc_1:[
+  'Человек, потребности, общество',
+  'Деятельность',
+  'Социальные институты, социальные группы',
+  'Социальный контроль, нормы, мораль',
+  'Социализация',
+  'Семья, молодёжь, социальная политика',
+  'Этносы',
+  'Отклоняющееся поведение',
+  'Социальный конфликт',
+  'Молодёжь, социальная политика (дополнение)',
+],
+soc_2:[
+  'Семья как социальный институт',
+  'Семейное право: заключение и расторжение брака',
+  'Права и обязанности членов семьи',
+],
+soc_3:[
+  'Экономика, факторы производства',
+  'Собственность, экономическая деятельность',
+  'Типы экономических систем, экономический цикл',
+  'Рыночный механизм: спрос и предложение',
+  'Конкуренция, антимонопольное регулирование',
+  'Рынок труда, безработица',
+  'Повторение: политика',
+  'Фирма, предпринимательская деятельность',
+  'ОПФП (организационно-правовые формы предприятий)',
+  'Источники финансирования, издержки, экономический рост',
+  'Ценные бумаги',
+  'Государство в экономике, государственный бюджет',
+  'Налоги',
+],
+soc_4:[
+  'Мышление, познание, истина',
+  'Мировоззрение, сознание',
+  'Религия, свобода и необходимость',
+  'Культура, искусство',
+  'Образование, образовательное право',
+  'Наука',
+  'Общественный прогресс, типы обществ',
+  'Глобализация и глобальные проблемы',
+  'Мировая экономика',
+],
+soc_law:[
+  ['Система права и законодательства РФ','КонсультантПлюс + sdamgia.ru','Норма права, отрасли права, НПА, иерархия законов, правоотношения'],
+  ['Гражданское право: субъекты, право- и дееспособность','ГК РФ + Foxford','Физ. и юр. лица, ОПФП юрлиц, правоспособность, дееспособность несовершеннолетних'],
+  ['Гражданское право: виды сделок и договоров','ГК РФ + sdamgia.ru','Сделки, договоры, условия действительности, недействительные сделки'],
+  ['Право собственности: виды и защита','ГК РФ гл. 13–16','Виды собственности, основания возникновения, защита права собственности'],
+  ['Трудовое право: трудовой договор','ТК РФ + sdamgia.ru','Заключение и расторжение ТД, права работника, дисциплинарная ответственность'],
+  ['Трудовое право: особенности труда несовершеннолетних','ТК РФ гл. 42','Ограничения для несовершеннолетних, запрещённые виды работ'],
+  ['Административное право: правонарушения и ответственность','КоАП РФ + Foxford','Состав правонарушения, виды взысканий, особенности для несовершеннолетних'],
+  ['Уголовное право: преступление и наказание','УК РФ + sdamgia.ru','Состав преступления, виды наказаний, обстоятельства, исключающие ответственность'],
+  ['Уголовное право: ответственность несовершеннолетних','УК РФ гл. 14','Возраст ответственности, особые меры для несовершеннолетних'],
+  ['Экологическое право: право на благоприятную среду','ФЗ «Об охране окружающей среды»','Права и обязанности граждан, экологическая ответственность'],
+  ['Налоговое право: права и обязанности налогоплательщика','НК РФ + sdamgia.ru','Налоговые правоотношения, виды налогов, ответственность'],
+  ['Гражданское и уголовное судопроизводство','ГПК и УПК — основы','Стадии процесса, права участников, презумпция невиновности'],
+  ['Образовательное право: система образования РФ','ФЗ «Об образовании»','Уровни образования, права и обязанности участников, самообразование'],
+],
+soc_pol:[
+  ['Политическая власть: структура, функции, легитимность','Учебник Боголюбова 11 кл. + sdamgia.ru','Виды власти, ресурсы власти, легитимность по Веберу (традиционная/харизматическая/легальная)'],
+  ['Политическая система общества: структура и функции','sdamgia.ru + Foxford','Элементы политической системы, её функции, политическая система РФ'],
+  ['Государство: признаки, функции, суверенитет','sdamgia.ru','Внутренние и внешние функции государства, государственный суверенитет'],
+  ['Формы правления и государственного устройства','sdamgia.ru + 4ege.ru','Монархия/республика, унитарное/федеративное, политические режимы'],
+  ['Демократия: ценности, признаки. Гражданское общество','sdamgia.ru + Foxford','Прямая и представительная демократия, правовое государство, гражданское общество'],
+  ['Федеративное устройство РФ','Конституция РФ гл. 3','Субъекты РФ, разграничение полномочий, предметы ведения'],
+  ['Органы государственной власти РФ','Конституция РФ гл. 4–7','Президент, Федеральное Собрание, Правительство, судебная власть — полномочия'],
+  ['Государственное управление. Противодействие коррупции','sdamgia.ru','Госслужба, антикоррупционная политика, механизмы противодействия'],
+  ['Политические партии: виды, функции, партийные системы','sdamgia.ru','Классификации партий, типы систем, партии в РФ'],
+  ['Политические идеологии: либерализм, консерватизм, социализм','sdamgia.ru + Foxford','Основные идейно-политические течения, их ценности и отличия'],
+  ['Избирательная система: типы, избирательное право','sdamgia.ru','Мажоритарная, пропорциональная, смешанная; активное и пассивное право'],
+  ['Политическое участие: формы, абсентеизм','sdamgia.ru','Конвенциональное/неконвенциональное участие, причины абсентеизма'],
+],
+rus_1:[
+  'Задание 1 — текст: смысловая цельность, абзацное членение',
+  'Задание 2 — лексическое значение слова',
+  'Задание 3 — стилистический анализ текста',
+  'Задание 4 — орфоэпия: ударения (выучить список)',
+  'Задание 5 — паронимы (выучить список паронимов)',
+  'Задание 6 — лексические нормы: плеоназм, тавтология',
+  'Задание 7 — морфологические нормы',
+  'Задание 8 — синтаксические нормы (грамматические ошибки)',
+  'Задание 9 — правописание корней',
+  'Задание 10 — правописание приставок',
+  'Задание 11 — правописание суффиксов существительных и прилагательных',
+  'Задание 12 — правописание личных окончаний глаголов и суффиксов причастий',
+],
+rus_2:[
+  'Задание 13 — слитное/раздельное написание НЕ и НИ',
+  'Задание 14 — слитное, раздельное и дефисное написание',
+  'Задание 15 — знаки в простом осложнённом предложении',
+  'Задание 16 — знаки при однородных членах с обобщающими словами',
+  'Задание 17 — знаки при обособленных членах',
+  'Задание 18 — знаки при вводных словах и обращениях',
+  'Задание 19 — знаки в сложноподчинённом предложении',
+  'Задание 20 — знаки в ССП и БСП',
+  'Задание 21 — пунктуационный анализ текста',
+  'Задание 22 — смысловой анализ текста',
+  'Задание 23 — функционально-смысловые типы речи',
+  'Задание 24 — лексический анализ текста',
+  'Задание 25 — средства связи предложений в тексте',
+  'Задание 26 — языковые средства выразительности',
+],
+rus_3:[
+  'Сочинение — неделя 1: пишем без самоцензуры, любая тема',
+  'Сочинение — неделя 2: К1 формулируем проблему текста',
+  'Сочинение — неделя 3: К2 пишем комментарий с примерами',
+  'Сочинение — неделя 4: К3 позиция автора',
+  'Сочинение — неделя 5: К4 собственная позиция и аргументы',
+  'Сочинение — неделя 6: К5–К6 речевое оформление',
+  'Сочинение — неделя 7: К7–К9 грамматика и орфография',
+  'Сочинение — неделя 8: полный черновик по всем критериям',
+  'Сочинение — неделя 9: пишем на время (55 мин)',
+  'Сочинение — неделя 10: финальная репетиция',
+],
+};
+
+// =========================================================
+// STORAGE
+// =========================================================
+let ST={};
+try{ST=JSON.parse(localStorage.getItem('ege26v2')||'{}');}catch(e){}
+const save=()=>{try{localStorage.setItem('ege26v2',JSON.stringify(ST));}catch(e){}};
+
+// =========================================================
+// RENDER
+// =========================================================
+function renderList(id,group,arr){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML='';
+  arr.forEach((item,i)=>{
+    const name=Array.isArray(item)?item[0]:item;
+    const tag=Array.isArray(item)?item[1]:'';
+    const note=Array.isArray(item)?item[2]:'';
+    const key=group+':'+i;
+    const done=!!ST[key];
+    const d=document.createElement('div');
+    d.className='les'+(done?' done':'');
+    d.innerHTML=`<div class="chk">${done?'✓':''}</div><div class="lb"><div class="ln">№${i+1}${tag?' · '+tag:''}</div><div class="lname">${name}</div>${note?`<div class="lnote">${note}</div>`:''}</div>`;
+    d.onclick=()=>{ST[key]=!ST[key];save();renderAll();};
+    el.appendChild(d);
+  });
+}
+
+const TOTALS={
+  math:D.math_base.length+D.math_mid.length+D.math_adv.length+D.math_hard.length,
+  hist:D.hist_1.length+D.hist_2.length+D.hist_3.length+D.hist_20.length,
+  soc:D.soc_1.length+D.soc_2.length+D.soc_3.length+D.soc_4.length+D.soc_law.length+D.soc_pol.length,
+  rus:D.rus_1.length+D.rus_2.length+D.rus_3.length
+};
+const GRPS={
+  math:[['math_base',D.math_base],['math_mid',D.math_mid],['math_adv',D.math_adv],['math_hard',D.math_hard]],
+  hist:[['hist_1',D.hist_1],['hist_2',D.hist_2],['hist_3',D.hist_3],['hist_20',D.hist_20]],
+  soc:[['soc_1',D.soc_1],['soc_2',D.soc_2],['soc_3',D.soc_3],['soc_4',D.soc_4],['soc_law',D.soc_law],['soc_pol',D.soc_pol]],
+  rus:[['rus_1',D.rus_1],['rus_2',D.rus_2],['rus_3',D.rus_3]]
+};
+
+function updateProgress(){
+  ['math','hist','soc','rus'].forEach(s=>{
+    let done=0;
+    GRPS[s].forEach(([g,arr])=>arr.forEach((_,i)=>{if(ST[g+':'+i])done++;}));
+    const t=TOTALS[s];
+    const pct=t>0?Math.round(done/t*100):0;
+    document.getElementById('pf'+s[0]).style.width=pct+'%';
+    document.getElementById('ps'+s[0]).textContent=`${done} / ${t} (${pct}%)`;
+  });
+}
+
+function renderAll(){
+  renderList('lmb','math_base',D.math_base);
+  renderList('lmm','math_mid',D.math_mid);
+  renderList('lma','math_adv',D.math_adv);
+  renderList('lmh','math_hard',D.math_hard);
+  renderList('lh1','hist_1',D.hist_1);
+  renderList('lh2','hist_2',D.hist_2);
+  renderList('lh3','hist_3',D.hist_3);
+  renderList('lh4','hist_20',D.hist_20);
+  renderList('ls1','soc_1',D.soc_1);
+  renderList('ls2','soc_2',D.soc_2);
+  renderList('ls3','soc_3',D.soc_3);
+  renderList('ls4','soc_4',D.soc_4);
+  renderList('lslaw','soc_law',D.soc_law);
+  renderList('lspol','soc_pol',D.soc_pol);
+  renderList('lr1','rus_1',D.rus_1);
+  renderList('lr2','rus_2',D.rus_2);
+  renderList('lr3','rus_3',D.rus_3);
+  updateProgress();
+}
+
+// =========================================================
+// COUNTDOWN
+// =========================================================
+const EX={hist:new Date('2026-06-01T09:00:00'),rus:new Date('2026-06-04T09:00:00'),math:new Date('2026-06-08T09:00:00'),soc:new Date('2026-06-11T09:00:00')};
+function updateCD(){
+  const now=new Date();
+  const diff=EX.hist-now;
+  if(diff>0){
+    document.getElementById('cdd').textContent=Math.floor(diff/86400000);
+    document.getElementById('cdh').textContent=Math.floor((diff%86400000)/3600000);
+    document.getElementById('cdm').textContent=Math.floor((diff%3600000)/60000);
+    document.getElementById('cds').textContent=Math.floor((diff%60000)/1000);
+  }
+  const labels={hist:'dh',rus:'dr',math:'dm',soc:'ds'};
+  Object.entries(labels).forEach(([s,id])=>{
+    const d=EX[s]-now;
+    const el=document.getElementById(id);
+    if(el)el.textContent=d>0?`через ${Math.floor(d/86400000)} дней`:'🎓 состоялся';
+  });
+}
+setInterval(updateCD,1000);
+updateCD();
+
+// =========================================================
+// NAV
+// =========================================================
+const ALL=['sched','daily','math','hist','soc','rus','prac'];
+const NC={sched:'ns',daily:'nd',math:'nm',hist:'nh',soc:'nso',rus:'nr',prac:'np'};
+function show(id){
+  ALL.forEach(p=>{const el=document.getElementById('panel-'+p);if(el)el.classList.remove('active');});
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));
+  const el=document.getElementById('panel-'+id);
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.nb.'+NC[id]).forEach(b=>b.classList.add('act'));
+}
+
+// =========================================================
+// DAILY SCHEDULE
+// =========================================================
+function pad(n){return String(n).padStart(2,'0');}
+function fmtDate(d){const days=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];const months=['января','февраля','марта','апреля','мая','июня','июля','августа'];return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;}
+
+function generateDaily(){
+  const cont=document.getElementById('daily-container');
+  const START=new Date('2026-03-18');
+  const END=new Date('2026-06-12');
+  const HOL_S=new Date('2026-04-06');
+  const HOL_E=new Date('2026-04-11');
+  const SCHOOL_END=new Date('2026-05-25');
+  const EXAMS_LIST=[
+    [new Date('2026-06-01'),'📜 ЕГЭ: ИСТОРИЯ','hist'],
+    [new Date('2026-06-04'),'✍️ ЕГЭ: РУССКИЙ ЯЗЫК','rus'],
+    [new Date('2026-06-08'),'📐 ЕГЭ: МАТЕМАТИКА','math'],
+    [new Date('2026-06-11'),'🏛 ЕГЭ: ОБЩЕСТВОЗНАНИЕ','soc'],
+  ];
+  const schoolEnd={1:'15:00',2:'14:10',3:'14:10',4:'13:30',5:'15:00'};
+  const freeFrom={1:'15:30',2:'14:40',3:'14:40',4:'14:00',5:'15:30'};
+
+  let cur=new Date(START);
+  let lastWeek=-1;
+  let weekNum=0;
+
+  // Pre-build math lesson queue
+  const mathLessons=['База: Тригонометрия 1','База: Планиметрия 1','База: Тригонометрия 2','База: Тригонометрия 3','База: Планиметрия 2','База: Простейшие уравнения','База: Степени и корни','База: Логарифмы','База: Вероятность 1','База: Вероятность 2'];
+  let mathIdx=0;
+  function nextMath(){const l=mathLessons[mathIdx%mathLessons.length];mathIdx++;return l;}
+
+  while(cur<=END){
+    const dow=cur.getDay();
+    const wk=Math.floor((cur-START)/(7*86400000));
+    const isHol=cur>=HOL_S&&cur<=HOL_E;
+    const isSchool=dow>=1&&dow<=5&&cur<SCHOOL_END&&!isHol;
+    const isSat=dow===6;
+    const isSun=dow===0;
+    const examToday=EXAMS_LIST.find(([d])=>d.toDateString()===cur.toDateString());
+    const isExamPeriod=cur>=EX.hist;
+
+    if(wk!==lastWeek){
+      lastWeek=wk;
+      weekNum=wk+1;
+      const wl=document.createElement('div');
+      wl.className='wlbl';
+      wl.textContent=`— Неделя ${weekNum} —`;
+      cont.appendChild(wl);
+    }
+
+    const block=document.createElement('div');
+    block.className='db';
+
+    let badgeHtml='';
+    if(examToday) badgeHtml=`<span class="dbadge ex">🎓 ЭКЗАМЕН</span>`;
+    else if(isHol) badgeHtml=`<span class="dbadge hl">🌿 Каникулы</span>`;
+    else if(isSchool) badgeHtml=`<span class="dbadge sc">🏫 Школа до ${schoolEnd[dow]}</span>`;
+    else if(isSat) badgeHtml=`<span class="dbadge fr">Суббота</span>`;
+    else if(isSun) badgeHtml=`<span class="dbadge fr">Воскресенье</span>`;
+
+    block.innerHTML=`<div class="dh"><h3>${fmtDate(cur)}</h3><div>${badgeHtml}</div></div>`;
+
+    let slots=[];
+    const hs=wk%2===0;// чётная неделя = История, нечётная = Общество
+    const histSoc=hs?'История':'Обществознание';
+    const hsCls=hs?'hist':'soc';
+
+    if(examToday){
+      slots=[
+        ['09:00–~13:00',examToday[2],examToday[1],'Удачи! Ты готов к этому'],
+        ['После экзамена','brk','Полный отдых','Никакой учёбы сегодня — ты заслужил это'],
+      ];
+    } else if(isHol){
+      slots=[
+        ['10:00–12:00','hist','История — 20 век (каникулы!)','2 лекции YouTube · Антон Жуков — удвоенный темп'],
+        ['12:00–13:00','brk','Обед',''],
+        ['13:00–15:00','math','Математика — 2 урока курса','Два урока подряд, пока есть время'],
+        ['15:00–15:30','brk','Перерыв',''],
+        ['15:30–17:30','soc','Обществознание — 1–2 лекции','Право и политика — начать как можно раньше'],
+        ['17:30–19:00','brk','Отдых',''],
+        ['19:00–20:30','rus','Русский язык','Полный блок заданий + разбор ошибок'],
+        ['20:30–22:00','brk','🚶 Прогулка',''],
+        ['22:00–23:00','math','Математика — практика','50 задач первой части на скорость · sdamgia.ru'],
+      ];
+    } else if(isSchool){
+      const ff=freeFrom[dow];
+      if(dow===1){
+        slots=[
+          [ff,'brk','🍽 Еда + переодевание','~30 мин'],
+          ['16:00–17:30','math','Математика — лекция','1 урок курса по порядку (уроки 1→43 в первые 4 недели)'],
+          ['17:30–19:30',hsCls,histSoc,'1 лекция из курса по порядку · 1,5–2 ч'],
+          ['19:30–20:30','brk','Свободное время',''],
+          ['20:30–22:00','brk','🚶 Прогулка + флеш-карты','Учить даты и термины на ходу'],
+          ['22:00–23:30','rus','Русский язык','Задания 1–12 (нечётные нед.) / 13–26 (чётные нед.)'],
+        ];
+      } else if(dow===2){
+        slots=[
+          [ff,'brk','🍽 Еда + переодевание','~30 мин'],
+          ['15:10–16:00','math','Математика — практика','sdamgia.ru / math100.ru: 25–30 заданий по теме вчерашнего урока'],
+          ['16:00–18:00','soc','Обществознание','1 лекция из курса по порядку'],
+          ['18:00–20:30','brk','Свободное время',''],
+          ['20:30–22:00','brk','🚶 Прогулка',''],
+          ['22:00–23:30','math','Математика (вечер)','Планиметрия №17 — 1 урок из бонусной серии'],
+        ];
+      } else if(dow===3){
+        slots=[
+          [ff,'brk','🍽 Еда + переодевание','~30 мин'],
+          ['15:10–16:40','hist','История','1 лекция из курса по порядку'],
+          ['16:40–17:30','math','Математика','30 задач первой части (зад. 1–11) на скорость · sdamgia.ru'],
+          ['17:30–20:30','brk','Свободное время',''],
+          ['20:30–22:00','brk','🚶 Прогулка',''],
+          ['22:00–23:30','rus','Русский — СОЧИНЕНИЕ','Раз в неделю, в среду. Пиши кое-как, но пиши! Тема с sdamgia.ru'],
+        ];
+      } else if(dow===4){
+        slots=[
+          [ff,'brk','🍽 Еда + переодевание','~30 мин'],
+          ['14:30–16:00','soc','Обществознание','1 лекция из курса по порядку'],
+          ['16:00–17:00','math','Математика','1 урок лекции по порядку (продолжение)'],
+          ['17:00–20:30','brk','Свободное время / Литература','Буфер для объёмного ДЗ по литературе (2–4 ч)'],
+          ['20:30–22:00','brk','🚶 Прогулка',''],
+          ['22:00–23:00','hist','История — повторение','Флеш-карты: даты, имена, события из пройденных лекций'],
+        ];
+      } else if(dow===5){
+        slots=[
+          [ff,'brk','🍽 Еда + переодевание','~30 мин'],
+          ['16:00–17:30','math','Математика',wk<4?'1 урок курса по порядку (база)':'С нед. 5: параметры №18 / стереометрия №14'],
+          ['17:30–20:30','brk','Отдых — конец учебной недели',''],
+          ['20:30–22:00','brk','🚶 Прогулка',''],
+          ['22:00–23:30','rus','Русский язык','Пробный вариант: задания 1–26 (без сочинения) · sdamgia.ru'],
+        ];
+      }
+    } else if(isSat){
+      const isLate=cur>=new Date('2026-05-01');
+      slots=[
+        ['11:00–13:00','hist','История — 20 век','YouTube: Антон Жуков · 1–2 лекции'],
+        ['13:00–14:30','brk','Обед + отдых',''],
+        ['14:30–16:00','math','Математика — вариант','Полный вариант первой части (задания 1–11) на время · sdamgia.ru'],
+        ['16:00–17:00','brk','Отдых',''],
+        ['17:00–19:00',isLate?'soc':'hist',isLate?'Обществознание — практика':'История — практика','sdamgia.ru — тематические задания по пройденным темам'],
+        ['20:30–22:00','brk','🚶 Прогулка',''],
+        ['22:00–23:00','math','Математика (лёгкая)','30 задач первой части · держим навык'],
+      ];
+    } else { // Sunday
+      slots=[
+        ['Утро/день','brk','Отдых — заслуженный','Никакой новой теории. Повторение флеш-карт — по желанию'],
+        ['20:30–22:00','brk','🚶 Прогулка',''],
+        ['22:00–23:00','math','Математика (обязательно)','30 задач первой части — нельзя пропускать'],
+      ];
+    }
+
+    slots.forEach(([t,cls,subj,desc])=>{
+      const s=document.createElement('div');
+      s.className='sl';
+      s.innerHTML=`<div class="slt">${t}</div><div class="slc"><div class="sls ${cls}">${subj}</div>${desc?`<div class="sld">${desc}</div>`:''}</div>`;
+      block.appendChild(s);
+    });
+
+    cont.appendChild(block);
+    cur.setDate(cur.getDate()+1);
+  }
+}
+
+// =========================================================
+// RESET + INIT
+// =========================================================
+function resetAll(){if(confirm('Сбросить весь прогресс?')){ST={};save();renderAll();}}
+renderAll();
+generateDaily();
+</script>
+</body>
+</html>
